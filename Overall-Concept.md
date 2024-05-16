@@ -1,0 +1,1 @@
+Schema generation is done in several composable steps. 

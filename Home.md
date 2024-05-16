@@ -1,6 +1,2 @@
-- [Installation](Installation)
-- Parsing
-  - [Reflection vs Kotlinx-Serialization](Reflection-Vs-Kotlinx-Serialization)
-  - [Using Reflection](Parsing-with-Reflection)
-  - [Using Kotlinx-Serialization](Parsing-with-Kotlinx-Serialization)
+- [Modules Overview](Modules-Overview)
 - [Changelog](Changelog)
