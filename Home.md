@@ -1,3 +1,10 @@
-- [Modules Overview](Modules-Overview)
 - [General Concept](General-Concept)
+- [Modules Overview](Modules-Overview)
+- Customization
+	- custom type data processing
+		- with reflection
+		- with kotlinx-serialization
+- Examples
+	- Generating a Json-Schema using Reflection
+	- Generating a Swagger-schema using Kotlinx-Serialization
 - [Changelog](Changelog)
