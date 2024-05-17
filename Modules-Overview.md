@@ -13,7 +13,7 @@ dependencies {
 }
 ```
 
-- `connectSubTypes: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
+- `connectSubTypes`: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
 
 
 
