@@ -11,7 +11,7 @@ dependencies {
 }
 ```
 
-- `connectSubTypes(typeProcessing, maxRecursionDepth)`: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
+- `connectSubTypes`: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
 
 
 
@@ -26,7 +26,7 @@ dependencies {
 }
 ```
 
-- `collectSubTypes`: Finds additional subtypes from "SubType"-annotations.
+- `collectSubTypes`: Finds additional subtypes from (core) "SubType"-annotations.
 
     - *maxRecursionDepth* - how many nested types deep to look for "SubType"-annotations.
 

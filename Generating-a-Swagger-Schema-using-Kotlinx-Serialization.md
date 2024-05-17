@@ -22,7 +22,7 @@ class MyExampleClass(
 The steps to automatically generate the schema from the given class.
 
 ```kotlin
-val swaggerSchema: Schema<*> = typeOf<ClassWithSimpleFields>()
+val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
     // extract information from the input type(s) using the kotlinx-serializer
     .processKotlinxSerialization()
     // generate a json-schema for each input type data
@@ -65,4 +65,50 @@ val swaggerSchema: Schema<*> = typeOf<ClassWithSimpleFields>()
   },
   "exampleSetFlag" : false
 }
+```
+
+A full pipeline containing all possible steps could look like this (though probably makes little sense):
+
+```kotlin
+val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
+
+    // extract information from the input type(s) using reflection
+    .processKotlinxSerialization {
+       customProcessor<CustomType> {
+          //...
+       }
+    }
+
+    // Adds missing subtype-supertype relations between the given types
+    .connectSubTypes()
+
+    // generate a swagger-schema for each input type data
+    .generateSwaggerSchema()
+
+    // append the simple name of the types as title
+    .withAutoTitle(TitleType.SIMPLE)
+
+    // Adds a title specified by the "SchemaTitle"-annotation
+    .handleTitleAnnotation()
+
+    // Modifies type of swagger-objects with the 
+    .handleSwaggerTypeHintAnnotation()
+
+    // Adds default values from "SchemaDefault"-annotation
+    .handleDefaultAnnotation()
+
+    // Adds example-values from "SchemaExample"-annotations.
+    .handleExampleAnnotation()
+
+    // Sets deprecated-flag from "SchemaDeprecated" or kotlin's "Deprecated"-annotation.
+    .handleDeprecatedAnnotation()
+
+    // Adds a description from the "SchemaDescription"-annotation.
+    .handleDescriptionAnnotation()
+
+    // merge the swagger-schemas into a single schema
+    .compileInlining()
+
+    // get the swagger Schema-object
+    .swagger
 ```
