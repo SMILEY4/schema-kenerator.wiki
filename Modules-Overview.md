@@ -1,5 +1,3 @@
-# Modules Overvie
-
 The schema-kenerator project is split into multiple libraries.
 
 
