@@ -1,3 +1,4 @@
+- [Installation](Installation)
 - [General Concept](General-Concept)
 - [Modules Overview](Modules-Overview)
 - [Custom Type Processing](Custom-Type-Processing)

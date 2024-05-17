@@ -1,4 +1,4 @@
-The schema-kenerator project is split into multiple libraries.
+The schema-kenerator project is split into multiple libraries. Modules usually provide steps with additional functionality.
 
 
 ### Core
@@ -11,7 +11,8 @@ dependencies {
 }
 ```
 
-- `connectSubTypes`: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
+- `connectSubTypes(typeProcessing, maxRecursionDepth)`: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
+
 
 
 
@@ -27,8 +28,23 @@ dependencies {
 
 - `collectSubTypes`: Finds additional subtypes from "SubType"-annotations.
 
+    - *maxRecursionDepth* - how many nested types deep to look for "SubType"-annotations.
+
 - `processReflection`: Processes the given type and extracts information about it using reflection.
 
+    - *includeGetters* - whether to include getters as members. Getters are functions that take no parameter, return a value and begin with "get" or "is".
+
+    - *includeWeakGetters* - whether to include weak getters as members. Weak getters are functions that take no parameter, return a value but do not begin with "get" or "is".
+
+    - *includeFunctions* - whether to include functions as members
+
+    - *includeHidden* - whether to hidden (i.e. private or protected) members
+
+    - *includeStatic* - whether to include static members
+
+    - *primitiveTypes* - the list of types that are considered "primitive", e.g. "Int", "String" or "Boolean"
+
+    - *customProcessor(s)* - register custom behaviour for specific types
 
 
 ### Kotlinx-Serialization
@@ -41,7 +57,9 @@ dependencies {
 }
 ```
 
-- `processKotlinxSerialization`: Processes the given type and extracts information about it using kotlinx-serialization. 
+- `processKotlinxSerialization`: Processes the given type and extracts information about it using kotlinx-serialization.
+
+    - *customProcessor(s)* - register custom behaviour for specific types
 
 
 
@@ -57,6 +75,10 @@ dependencies {
 ```
 
 - `collectJacksonSubTypes`: Finds additional subtypes from jackson "JsonSubTypes"-annotation.
+   
+    - *typeProcessing* - turn a given type into type data containing its annotation. Usually the `processReflection`-step again
+
+    - *maxRecursionDepth* - how many nested types deep to look for "SubType"-annotations.
 
 
 
@@ -76,9 +98,15 @@ dependencies {
 
 - `compileReferencing`: Resolves references in prepared json-schemas and properly references them
 
+    - *use the "FULL*/qualified or "SIMPLE" name of the type when referencing types in the schema
+
 - `compileReferencingRoot`: Resolves references in prepared json-schema and properly references them - including the root schema
 
+    - *use the "FULL*/qualified or "SIMPLE" name of the type when referencing types in the schema
+
 - `withAutoTitle`: Adds an automatically determined title to schemas.
+
+    - *type* - Whether to use the "FULL"/qualified or "SIMPLE" name of the type 
 
 - `handleTitleAnnotation`: Adds a title specified by the "SchemaTitle"-annotation
 
@@ -110,9 +138,15 @@ dependencies {
 
 - `compileReferencing`: Resolves references in prepared swagger-schemas and properly references them
 
+    - *use the "FULL*/qualified or "SIMPLE" name of the type when referencing types in the schema
+
 - `compileReferencingRoot`: Resolves references in prepared swagger-schema and properly references them - including the root schema
 
+    - *use the "FULL*/qualified or "SIMPLE" name of the type when referencing types in the schema
+
 - `withAutoTitle`: Adds an automatically determined title to schemas.
+
+    - *type* - Whether to use the "FULL"/qualified or "SIMPLE" name of the type 
 
 - `handleTitleAnnotation`: Adds a title specified by the "SchemaTitle"-annotation
 
