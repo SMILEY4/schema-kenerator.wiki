@@ -13,7 +13,7 @@ dependencies {
 
 - `connectSubTypes`: Adds missing subtype-supertype relations between the given types. Types not already present in the input are not included.
 
-
+- `renameTypes`: Changes the "qualifiedName" and "simpleName" of type data to the name specified by "SchemaName"-annotations. This name will then be used as the new name of the type when referencing it.
 
 
 ### Reflection
