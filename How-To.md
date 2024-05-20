@@ -139,16 +139,131 @@ typeOf<MyExampleClass>()
    }
 ```
 
-## Detect and handle sub-types?
+## Detect and handle subtypes and supertypes ?
 
-*Sealed Classes and Interfaces*
+Supertypes are always detected automatically and included when processing a type. To find and include all subtypes of a type, several options are possible:
 
-...
+**Sealed Classes and Interfaces**
 
-*Using schema-kenerator-core @SubType-annotation*
+Subtypes of sealed classes and sealed interfaces are detected automatically - regardles if reflection or kotlinx-serialization is used.
 
-...
+```kotlin
+sealed class BaseType
+class SubTypeA : BaseType()
+class SubTypeB : BaseType()
 
-*Using jackson @JsonSubTypes-annotation*
+typeOf<BaseType>()
+   .processReflection()
+   .generateJsonSchema()
+   .withAutoTitle(TitleType.SIMPLE)
+   .compileInlining()
+```
+```json
+{
+   "anyOf": [
+      {
+         "type": "object",
+         "required": [],
+         "properties": {},
+         "title": "SubTypeA"
+      },
+      {
+         "type": "object",
+         "required": [],
+         "properties": {},
+         "title": "SubTypeB"
+      }
+   ],
+   "title": "BaseType"
+}
+```
 
-...
+
+**Using schema-kenerator-core @SubType-annotation**
+
+Subtypes of a class can be explicitly specified using the @SubType-annotation. To properly include them in the final schema, two additional steps are required:
+
+- `collectSubTypes`: (recursivly) finds all subtypes using the annotation and adds them to the types to process.
+
+- `connectSubTypes`: when processing each type individually, the connection from the `BaseType` to its subtypes does not yet exist. It has to be added with this step. It automatically finds missing supertype-subtype relations and adds them to the data.
+
+```kotlin
+@SubType(SubTypeA::class)
+@SubType(SubTypeB::class)
+open class BaseType
+class SubTypeA : BaseType()
+class SubTypeB : BaseType()
+
+typeOf<BaseType>()
+   .collectSubTypes()
+   .processReflection()
+   .connectSubTypes()
+   .generateJsonSchema()
+   .withAutoTitle(TitleType.SIMPLE)
+   .compileInlining()
+```
+```json
+{
+   "anyOf": [
+      {
+         "type": "object",
+         "required": [],
+         "properties": {},
+         "title": "SubTypeA"
+      },
+      {
+         "type": "object",
+         "required": [],
+         "properties": {},
+         "title": "SubTypeB"
+      }
+   ],
+   "title": "BaseType"
+}
+```
+
+
+**Using jackson @JsonSubTypes-annotation**
+
+Subtypes of a class can be explicitly specified using the Jackson @JsonSubTypes-annotation. To properly include them in the final schema, two additional steps are required.
+
+- `collectJacksonSubTypes`: (recursivly) finds all subtypes using the annotation and adds them to the types to process. Types have to be processed to extract information about all annotations, so an additional type-processing step has to be passed to the collect-step.
+
+- `connectSubTypes`: when processing each type individually, the connection from the `BaseType` to its subtypes does not yet exist. It has to be added with this step. It automatically finds missing supertype-subtype relations and adds them to the data.
+
+```kotlin
+@JsonSubTypes(
+    JsonSubTypes.Type(SubTypeA::class),
+    JsonSubTypes.Type(SubTypeB::class),
+)
+open class BaseType
+class SubTypeA : BaseType()
+class SubTypeB : BaseType()
+
+typeOf<BaseType>()
+   .collectJacksonSubTypes({ it.processReflection()})
+   .processReflection()
+   .connectSubTypes()
+   .generateJsonSchema()
+   .withAutoTitle(TitleType.SIMPLE)
+   .compileInlining()
+```
+```json
+{
+   "anyOf": [
+      {
+         "type": "object",
+         "required": [],
+         "properties": {},
+         "title": "SubTypeA"
+      },
+      {
+         "type": "object",
+         "required": [],
+         "properties": {},
+         "title": "SubTypeB"
+      }
+   ],
+   "title": "BaseType"
+}
+```
