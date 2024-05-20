@@ -121,6 +121,8 @@ Example: {
 ```
 
 
+***
+
 
 ## Configure class property filter to include or exclude e.g. getter-functions, private or static fields?
 
@@ -146,6 +148,10 @@ typeOf<MyExampleClass>()
       includeHidden = false
    }
 ```
+
+
+***
+
 
 ## Detect and handle subtypes and supertypes ?
 
