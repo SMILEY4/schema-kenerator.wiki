@@ -58,6 +58,8 @@ typeOf<MyExampleClass>()
 ```
 
 
+***
+
 
 ## Use 'toString' or 'name' for enum constants?
 
@@ -72,11 +74,15 @@ typeOf<MyExampleType>()
 ```
 
 
+***
+
 
 ## Overwrite specific types with custom data?
 
 See [Custom Type Processing](Custom-Type-Processing)
 
+
+***
 
 
 ## Give schemas a different name instead of using the name of the type?
@@ -113,6 +119,8 @@ Example: {
    }
 }
 ```
+
+
 
 ## Configure class property filter to include or exclude e.g. getter-functions, private or static fields?
 
