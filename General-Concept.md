@@ -9,7 +9,7 @@ Extract information from type(s) and provide result as a generic and simple to w
 
 **Schema Generation**
 
-Takes the result from the type data extractions and converts it into any schema. This can be done in multiple steps to allow for easier modification of the schema during generation, like for example adding title or descriptions.
+Takes the result from the type data extractions and converts it into any schema. This can be done in multiple steps to allow for easier modification of the schema during generation, for example adding a title or descriptions.
 
 **Example**
 

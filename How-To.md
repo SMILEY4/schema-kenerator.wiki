@@ -1,5 +1,5 @@
 
-## Add additional information like title and description ?
+## How to add additional information like title and description to schemas?
 
 **Using schema-kenerator-core Annotations**
 
@@ -34,7 +34,7 @@ typeOf<MyExampleClass>()
    .compileInlining()
 ```
 
-**Automatic Title**
+**How to automatically add a title to schemas?**
 
 After generating json- or swagger-schemas (and before compiling them into the final result), a title can be automatically determined for each type and added to the generated schemas using the `withAutoTitle()` step. Either the qualified name or simple name of the type will be used, determined by the specified type (`TitleType#FULL` or `TitleType#SIMPLE`).
 
@@ -61,7 +61,7 @@ typeOf<MyExampleClass>()
 ***
 
 
-## Use 'toString' or 'name' for enum constants?
+## How to use 'toString' or 'name' for enum constants?
 
 When processing types using reflection, the available constants of enums can either be extracted as their enum-names or as the result of the `toString`-method. The behavior can be configured at the `processReflection`-step:
 
@@ -77,7 +77,7 @@ typeOf<MyExampleType>()
 ***
 
 
-## Overwrite specific types with custom data?
+## How to overwrite specific types with custom data?
 
 See [Custom Type Processing](Custom-Type-Processing)
 
@@ -85,7 +85,7 @@ See [Custom Type Processing](Custom-Type-Processing)
 ***
 
 
-## Give schemas a different name instead of using the name of the type?
+## How to give schemas a different name instead of using the name of the type?
 
 By default, the qualified or simple name of a type will be used when referencing it in schemas. This name(s) can be changed using the `@SchemaName`-annotation together with the `renameTypes()`-step.
 
@@ -124,7 +124,7 @@ Example: {
 ***
 
 
-## Configure class property filter to include or exclude e.g. getter-functions, private or static fields?
+## How to configure class property filters to include or exclude e.g. getter-functions, private or static fields?
 
 Which properties will be included in the extracted data can be configured at the `processReflection()`-step:
 
@@ -153,7 +153,7 @@ typeOf<MyExampleClass>()
 ***
 
 
-## Detect and handle subtypes and supertypes ?
+## How to detect and handle subtypes and supertypes?
 
 Supertypes are always detected automatically and included when processing a type. To find and include all subtypes of a type, several options are possible:
 
