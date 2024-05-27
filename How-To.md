@@ -5,7 +5,7 @@
 
 Classes and properties can be annotated using annotations from the schema-kenerator-core package. These include for example `@Title`, `@Description`, `@Example`, `@Default` or `@Deprecated`. The kotlin annotation `@Deprecated` is also recognized.
 
-After generating json- or swagger-schemas (and before compiling them into the final result), information from the detected annotations can be added to the generated schema using the corresponding steps: `handleTitleAnnotation()`, `handleDescriptionAnnotation()`, `handleExampleAnnotation()`, `handleDefaultAnnotation()`, `handleDeprecatedAnnotation()`.
+After generating json- or swagger-schemas (and before compiling them into the final result), information from the detected annotations can be added to the generated schema using the corresponding steps: `handleCoreAnnotations()`, `handleSwaggerAnnotations()`, `handleJsonSchemaAnnotations()`.
 
 *Example:*
 
@@ -26,11 +26,7 @@ class MyExampleClass(
 typeOf<MyExampleClass>()
    .processReflection()
    .generateJsonSchema()
-   .handleTitleAnnotation()
-   .handleDescriptionAnnotation()
-   .handleExampleAnnotation()
-   .handleDefaultAnnotation()
-   .handleDeprecatedAnnotation()
+   .handleCoreAnnotations()
    .compileInlining()
 ```
 
@@ -87,7 +83,7 @@ See [Custom Type Processing](Custom-Type-Processing)
 
 ## How to give schemas a different name instead of using the name of the type?
 
-By default, the qualified or simple name of a type will be used when referencing it in schemas. This name(s) can be changed using the `@Name`-annotation together with the `renameTypes()`-step.
+By default, the qualified or simple name of a type will be used when referencing it in schemas. This name(s) can be changed using the `@Name`-annotation together with the `handleNameAnnotation()`-step.
 
 *Example:*
 
@@ -99,7 +95,7 @@ class MyExampleClass(
 
 typeOf<MyExampleClass>()
    .processReflection()
-   .renameTypes()
+   .handleNameAnnotation()
    .generateJsonSchema()
    .compileReferencingRoot()
 

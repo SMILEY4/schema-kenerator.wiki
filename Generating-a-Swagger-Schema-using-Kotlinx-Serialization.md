@@ -88,27 +88,18 @@ val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
     // append the simple name of the types as title
     .withAutoTitle(TitleType.SIMPLE)
 
-    // Adds a title specified by the "Title"-annotation
-    .handleTitleAnnotation()
+    // Adds a properties (e.g. title, description, examples, ...) specified by the core annotations (e.g. "@Title", @Description, @Example, ...)
+    .handleCoreAnnotations()
 
-    // Modifies type of swagger-objects with the 
-    .handleSwaggerTypeHintAnnotation()
+    // Handles swagger specific annotations, e.g. changes the type-property of a schema according to a @SwaggerTypeHint-annotation.
+    .handleSwaggerAnnotations()
 
-    // Adds default values from "Default"-annotation
-    .handleDefaultAnnotation()
-
-    // Adds example-values from "Example"-annotations.
-    .handleExampleAnnotation()
-
-    // Sets deprecated-flag from "Deprecated" or kotlin's "Deprecated"-annotation.
-    .handleDeprecatedAnnotation()
-
-    // Adds a description from the "Description"-annotation.
-    .handleDescriptionAnnotation()
+    // Adds properties from swagger @Schema-annotation.
+    .handleSchemaAnnotations()
 
     // merge the swagger-schemas into a single schema
     .compileInlining()
 
-    // get the swagger Schema-object
+    // get the swagger "Schema"-object
     .swagger
 ```
