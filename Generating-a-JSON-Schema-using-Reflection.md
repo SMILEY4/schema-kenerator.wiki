@@ -98,22 +98,22 @@ val jsonSchema = typeOf<MyExampleClass>()
     // append the simple name of the types as title
     .withAutoTitle(TitleType.SIMPLE)
 
-    // Adds a title specified by the "SchemaTitle"-annotation
+    // Adds a title specified by the "Title"-annotation
     .handleTitleAnnotation()
 
     // Modifies type of json-objects with the "JsonTypeHint"-annotation.
     .handleJsonTypeHintAnnotation()
 
-    // Adds default values from "SchemaDefault"-annotation
+    // Adds default values from "Default"-annotation
     .handleDefaultAnnotation()
 
-    // Adds example-values from "SchemaExample"-annotations.
+    // Adds example-values from "Example"-annotations.
     .handleExampleAnnotation()
 
-    // Sets deprecated-flag from "SchemaDeprecated" or kotlin's "Deprecated"-annotation.
+    // Sets deprecated-flag from "Deprecated" or kotlin's "Deprecated"-annotation.
     .handleDeprecatedAnnotation()
 
-    // Adds a description from the "SchemaDescription"-annotation.
+    // Adds a description from the "Description"-annotation.
     .handleDescriptionAnnotation()
 
     // merge the json schema into a single schema

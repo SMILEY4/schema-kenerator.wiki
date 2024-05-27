@@ -67,7 +67,7 @@ val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
 }
 ```
 
-A full pipeline containing all possible steps could look like this (though probably makes little sense):
+A full pipeline containing all possible steps could look like this (though probably makes little sense, e.g. annotations are not picked up by kotlinx-serialization):
 
 ```kotlin
 val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
@@ -88,22 +88,22 @@ val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
     // append the simple name of the types as title
     .withAutoTitle(TitleType.SIMPLE)
 
-    // Adds a title specified by the "SchemaTitle"-annotation
+    // Adds a title specified by the "Title"-annotation
     .handleTitleAnnotation()
 
     // Modifies type of swagger-objects with the 
     .handleSwaggerTypeHintAnnotation()
 
-    // Adds default values from "SchemaDefault"-annotation
+    // Adds default values from "Default"-annotation
     .handleDefaultAnnotation()
 
-    // Adds example-values from "SchemaExample"-annotations.
+    // Adds example-values from "Example"-annotations.
     .handleExampleAnnotation()
 
-    // Sets deprecated-flag from "SchemaDeprecated" or kotlin's "Deprecated"-annotation.
+    // Sets deprecated-flag from "Deprecated" or kotlin's "Deprecated"-annotation.
     .handleDeprecatedAnnotation()
 
-    // Adds a description from the "SchemaDescription"-annotation.
+    // Adds a description from the "Description"-annotation.
     .handleDescriptionAnnotation()
 
     // merge the swagger-schemas into a single schema
