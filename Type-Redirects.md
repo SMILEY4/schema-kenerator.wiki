@@ -41,15 +41,11 @@ val schema = typeOf<MyExampleClass>()
 ```json
 {
    "type": "object",
-   "required": [
-      "data"
-   ],
+   "required": [ "data" ],
    "properties": {
       "data": {
          "type": "object",
-         "required": [
-            "value"
-         ],
+         "required": [ "value" ],
          "properties": {
             "value": {
                "type": "string",
