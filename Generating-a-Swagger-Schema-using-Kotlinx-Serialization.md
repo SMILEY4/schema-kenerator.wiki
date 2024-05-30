@@ -77,6 +77,8 @@ val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
        customProcessor<CustomType> {
           //...
        }
+       redirect(/*...*/)
+       //...
     }
 
     // Adds missing subtype-supertype relations between the given types

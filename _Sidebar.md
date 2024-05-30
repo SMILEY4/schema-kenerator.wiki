@@ -2,6 +2,7 @@
 - [General Concept](General-Concept)
 - [Modules Overview](Modules-Overview)
 - [Custom Type Processing](Custom-Type-Processing)
+- [Type Redirects](Type-Redirects)
 - Examples
 	- [Generating a Json-Schema using Reflection](Generating-a-JSON-Schema-using-Reflection)
 	- [Generating a Swagger-schema using Kotlinx-Serialization](Generating-a-Swagger-Schema-using-Kotlinx-Serialization)
