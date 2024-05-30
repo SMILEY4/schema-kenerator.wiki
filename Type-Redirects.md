@@ -16,7 +16,7 @@ class MyExampleClass(
 ```
 
 ```kotlin
-// class that is used for processing instead of the "real" class
+// class that is used for processing instead of the "real" class. Used to add descriptions to the type and field.
 @Name("SomeExternalClass")
 @Description("A description of this class")
 class SomeExternalClassReplacement(
