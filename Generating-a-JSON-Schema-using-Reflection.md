@@ -88,6 +88,7 @@ val jsonSchema = typeOf<MyExampleClass>()
         //...
       }
       redirect(/*...*/)
+      //...
     }
 
     // Adds missing subtype-supertype relations between the given types
