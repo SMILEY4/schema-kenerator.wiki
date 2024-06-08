@@ -14,7 +14,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-core/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-core/README.md).
 
 
 ***
@@ -30,7 +30,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-reflection/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-reflection/README.md).
 
 
 ***
@@ -46,7 +46,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-serialization/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-serialization/README.md).
 
 
 ***
@@ -62,7 +62,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jackson/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jackson/README.md).
 
 
 ***
@@ -79,7 +79,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jackson-jsonschema/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jackson-jsonschema/README.md).
 
 
 ***
@@ -96,7 +96,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jackson-swagger/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jackson-swagger/README.md).
 
 
 ***
@@ -112,7 +112,7 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jsonschema/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-jsonschema/README.md)
 
 
 ***
@@ -128,4 +128,4 @@ dependencies {
 }
 ```
 
-More information and included steps can be found here: https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-swagger/README.md
+More information and included steps can be found [here](https://github.com/SMILEY4/schema-kenerator/blob/release/schema-kenerator-swagger/README.md).

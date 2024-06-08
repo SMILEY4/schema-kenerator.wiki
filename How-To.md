@@ -1,3 +1,13 @@
+- [How to add additional information like title and description to schemas?](https://github.com/SMILEY4/schema-kenerator/wiki/How-To#how-to-add-additional-information-like-title-and-description-to-schemas)
+- [How to use 'toString' or 'name' for enum constants?](https://github.com/SMILEY4/schema-kenerator/wiki/How-To#how-to-use-tostring-or-name-for-enum-constants)
+- [How to overwrite specific types with custom data?](https://github.com/SMILEY4/schema-kenerator/wiki/How-To#how-to-overwrite-specific-types-with-custom-data)
+- [How to give schemas a different name instead of using the name of the type?](https://github.com/SMILEY4/schema-kenerator/wiki/How-To#how-to-give-schemas-a-different-name-instead-of-using-the-name-of-the-type)
+- [How to configure class property filters to include or exclude e.g. getter-functions, private or static fields?](https://github.com/SMILEY4/schema-kenerator/wiki/How-To#how-to-configure-class-property-filters-to-include-or-exclude-eg-getter-functions-private-or-static-fields)
+- [How to detect and handle subtypes and supertypes?](https://github.com/SMILEY4/schema-kenerator/wiki/How-To#how-to-detect-and-handle-subtypes-and-supertypes)
+
+
+***
+
 
 ## How to add additional information like title and description to schemas?
 

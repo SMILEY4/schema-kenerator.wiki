@@ -15,11 +15,13 @@ Takes the result from the type data extractions and converts it into any schema.
 
 ```kotlin
 val schema = typeOf<MyExampleClass>()
+
 //== TYPE DATA EXTRACTION ==//
     // collect additional types specified by the Jackson @SubTypes annotation
     .collectJacksonSubTypes({ it.processReflection() })
     // extract type data information
     .processReflection()
+    
 //== SCHEMA GENERATION ==//
     // generate json-schema for each type
     .generateJsonSchema()
