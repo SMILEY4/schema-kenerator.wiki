@@ -1,3 +1,7 @@
+## 1.0.0
+
+- 🥳
+
 ## 0.4.0
 
 - reworked naming of steps to be more consistent and clearer
