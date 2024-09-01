@@ -1,3 +1,9 @@
+## 1.1.1
+
+- fixed bug: swagger example property not set correctly. Used examples instead of example.
+- fixed bug: exception when using Schema-annotation with blank minimum and maximum
+- fixed bug: Default-annotation not handled for properties (swagger and json-schema)
+
 ## 1.1.0
 
 - added steps `customizeTypes` and `customizeProperties` for easier manual customization of json-schema and swagger-schema
