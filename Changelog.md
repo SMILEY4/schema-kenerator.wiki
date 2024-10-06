@@ -1,3 +1,61 @@
+## 1.4.1
+
+- fix bug: wrong formatting with swagger TitleType/PathType "OPENAPI_FULL" and "OPENAPI_SIMPLE"
+
+## 1.4.0
+
+- added step `renameProperties` to rename properties (including support for kotlinx-serialization JsonNamingStrategy)
+- support for discriminators
+   - `addDiscriminatorProperty`-step to add discriminator property with specified name to all types with subtypes
+   - `addJacksonTypeInfoDiscriminatorProperty`-step to add discriminator property with name specified by jackson JsonTypeInfo-annotation to all types with subtypes
+   - `addJsonClassDiscriminatorProperty`-step to add discriminator property with name specified by kotlinx-serialization JsonClassDiscriminator-annotation to all types with subtypes
+   - discriminator property is included in swagger schema-generation
+- add project schema-kenerator-validations with support for javax and jackarta validation annotation in swagger-schemas
+   - supported jakarta annotations:
+      - NotNull
+      - NotEmpty
+      - NotBlank
+      - Size
+      - Min
+      - Max
+   - supported javax annotations:
+      - NotNull
+      - NotEmpty
+      - NotBlank
+      - Size
+      - Min
+      - Max
+
+- annotations on constructor parameters are added to annotations of matching property
+- handle nullability of fields according to openapi 3.1.0, e.g. nullable string as `type: ["string", "null"]`
+- fixed bug: required-annotation is ignored when all fields of a class would be nullable/optional
+- fixed bug: nullpointer-exception (see issue #22)
+
+## 1.3.0
+
+please ignore this version - i messed up during release here
+
+## 1.2.3
+
+- fix issues with nullability of fields
+
+## 1.2.2
+
+- fixed bug: wrong format for openapi TitleType and RefType
+
+## 1.2.1
+
+- fixed bug: wrong format for TitleType.OPENAPI_SIMPLE
+
+## 1.2.0
+
+- added `TitleType.OPENAPI_SIMPLE`, `TitleType.OPENAPI_FULL`, `RefType.OPENAPI_SIMPLE`, `RefType.OPENAPI_FULL`  as options for swagger that generate results confirming to the openapi-spec
+- `RefType.OPENAPI_FULL` replaces `RefType.FULL` as the default for swagger schemas
+- renames step `withAutoTitle(...)` to `withTitle(...)`
+- step `withTitle(...)` can take a builder function to provide a custom title
+- step `compileReferencing(...)` and `compileReferencingRoot(...)` can take a builder function to provide a custom path 
+- fixed bug: redirecting to nullable types did not work correctly
+
 ## 1.1.1
 
 - fixed bug: swagger example property not set correctly. Used examples instead of example.
