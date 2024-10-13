@@ -1,3 +1,15 @@
+## 1.4.3
+
+- fixed: swagger enum types were missing type "string"
+
+## 1.4.2
+
+- fixed bug: swagger schema now internally uses `types` (for openapi 3.1) instead of `type` (for openapi 3.0) for everything (https://github.com/SMILEY4/schema-kenerator/issues/28)
+- fixed bug: ignore default/unchanged values in swagger "Schema"-annotation (https://github.com/SMILEY4/schema-kenerator/pull/31)
+- fixed bug: properly merge annotations on properties with annotations on types (https://github.com/SMILEY4/schema-kenerator/issues/27)
+- fixed bug: nullpointer exception (https://github.com/SMILEY4/schema-kenerator/pull/26)
+- fixed bug: (json-schema) properties with same types share modifications even though they should be applied to specific properties
+
 ## 1.4.1
 
 - fix bug: wrong formatting with swagger TitleType/PathType "OPENAPI_FULL" and "OPENAPI_SIMPLE"
