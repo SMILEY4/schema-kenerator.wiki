@@ -1,3 +1,18 @@
+## 1.6.0
+
+- added core annotations to specify schema 'type' and 'format': `@Schema`, `@Type`. Can be added on classes and fields
+- exposes swagger library via gradle "api"
+- swagger compilation step treats both openapi30 `type` and openapi31 `types` as valid types 
+- fixed bug: NPE during swagger compile inline step when using classes that have a nullable sealed class property
+
+## 1.5.0
+
+- added support for discriminator mapping in swagger schemas 
+- added support for example property on swagger `@Schema`-annotation (https://github.com/SMILEY4/schema-kenerator/pull/32)
+- added new core annotation `@Format` (https://github.com/SMILEY4/schema-kenerator/pull/36)
+- upgrade kotlin to 2.0.21
+- fixed: naming conflict in core `@Default` annotation (https://github.com/SMILEY4/schema-kenerator/pull/35)
+
 ## 1.4.3
 
 - fixed: swagger enum types were missing type "string"
