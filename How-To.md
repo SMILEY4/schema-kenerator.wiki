@@ -42,7 +42,7 @@ typeOf<MyExampleClass>()
 
 **How to automatically add a title to schemas?**
 
-After generating json- or swagger-schemas (and before compiling them into the final result), a title can be automatically determined for each type and added to the generated schemas using the `withAutoTitle()` step. Either the qualified name or simple name of the type will be used, determined by the specified type (`TitleType#FULL` or `TitleType#SIMPLE`).
+After generating json- or swagger-schemas (and before compiling them into the final result), a title can be automatically determined for each type and added to the generated schemas using the `withTitle()` step. Either the qualified name or simple name of the type will be used, determined by the specified type (`TitleType#FULL` or `TitleType#SIMPLE`).
 
 *Examples:*
 
@@ -51,7 +51,7 @@ After generating json- or swagger-schemas (and before compiling them into the fi
 typeOf<MyExampleClass>()
    .processReflection()
    .generateJsonSchema()
-   .withAutoTitle(TitleType.SIMPLE)
+   .withTitle(TitleType.SIMPLE)
    .compileInlining()
 ```
 ```kotlin
@@ -59,7 +59,7 @@ typeOf<MyExampleClass>()
 typeOf<MyExampleClass>()
    .processKotlinxSerialization()
    .generateSwaggerSchema()
-   .withAutoTitle(TitleType.SIMPLE)
+   .withTitle(TitleType.SIMPLE)
    .compileInlining()
 ```
 
@@ -175,7 +175,7 @@ class SubTypeB : BaseType()
 typeOf<BaseType>()
    .processReflection()
    .generateJsonSchema()
-   .withAutoTitle(TitleType.SIMPLE)
+   .withTitle(TitleType.SIMPLE)
    .compileInlining()
 ```
 ```json
@@ -219,7 +219,7 @@ typeOf<BaseType>()
    .processReflection()
    .connectSubTypes()
    .generateJsonSchema()
-   .withAutoTitle(TitleType.SIMPLE)
+   .withTitle(TitleType.SIMPLE)
    .compileInlining()
 ```
 ```json
@@ -265,7 +265,7 @@ typeOf<BaseType>()
    .processReflection()
    .connectSubTypes()
    .generateJsonSchema()
-   .withAutoTitle(TitleType.SIMPLE)
+   .withTitle(TitleType.SIMPLE)
    .compileInlining()
 ```
 ```json

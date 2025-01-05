@@ -28,7 +28,7 @@ val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
     // generate a json-schema for each input type data
     .generateSwaggerSchema()
     // append the simple name of the types as title
-    .withAutoTitle(TitleType.SIMPLE)
+    .withTitle(TitleType.SIMPLE)
     // merge the json schema into a single schema
     .compileInlining()
     // get the swagger Schema-object
@@ -88,7 +88,7 @@ val swaggerSchema: Schema<*> = typeOf<MyExampleClass>()
     .generateSwaggerSchema()
 
     // append the simple name of the types as title
-    .withAutoTitle(TitleType.SIMPLE)
+    .withTitle(TitleType.SIMPLE)
 
     // Adds a properties (e.g. title, description, examples, ...) specified by the core annotations (e.g. "@Title", @Description, @Example, ...)
     .handleCoreAnnotations()
