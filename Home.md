@@ -1,4 +1,4 @@
-⚠️ This Wiki is no longer maintained! See https://smiley4.github.io/schema-kenerator/latest/ for the latest documentation. ⚠️
+⚠️ This Wiki is no longer maintained! See https://smiley4.github.io/schema-kenerator/latest/ for the latest documentation.
 
 
 - [Installation](Installation)
